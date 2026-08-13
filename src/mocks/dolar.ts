@@ -1,0 +1,8 @@
+export const dolarMock = {
+	moneda: "USD",
+	casa: "oficial",
+	nombre: "Oficial",
+	compra: 1470,
+	venta: 1520,
+	fechaActualizacion: "2026-08-10T16:00:00.000Z"
+}
