@@ -13,8 +13,10 @@
     "windows": [
       {
         "title": "aquarcalc",
-        "width": 800,
-        "height": 600
+        "width": 512,
+        "height": 512,
+				"maxWidth": 512,
+				"maxHeight": 512
       }
     ],
     "security": {
