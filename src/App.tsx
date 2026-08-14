@@ -1,12 +1,9 @@
 import "./App.css";
+import { AppLayout } from "./layout/AppLayout";
 
-import { AppLoyout } from "./layout/AppLayout";
 
 function App() {
-
-  return (
-		<AppLoyout/>
-  );
+  return <AppLayout/>
 }
 
 export default App;
