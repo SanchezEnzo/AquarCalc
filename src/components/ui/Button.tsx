@@ -11,9 +11,9 @@ interface ButtonProps extends ComponentProps<'button'>{
 }
 
 const variantStyle: Record<ButtonVariant, string> = {
-	primary: 'text-ink',
+	primary: 'bg-accent text-panel-hi',
 	secondary: 'text-accent',
-	tab: 'text-ink-dim hover:text-ink'
+	tab: 'text-ink-dim hover:text-accent'
 }
 
 const buttonStyle: Record<ButtonSize, string> = {
@@ -36,6 +36,7 @@ export default function Button ({
 		<button
 			ref={ref}
 			disabled={isLoading || disabled}
+			type="button"
 			className={`inline-flex items-center justify-center cursor-pointer  disabled:cursor-not-allowed disabled:pointer-events-none rounded-lg transition ${variantStyle[variant]} ${buttonStyle[size]} ${className}`}
 			{...props}
 		>
