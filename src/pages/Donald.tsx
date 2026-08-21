@@ -9,7 +9,7 @@ export default function Donald () {
 	const { date, time } = lastUpdateTune(dolarData.fechaActualizacion)
 
 	return (
-		<section className='flex flex-col items-center gap-20 h-full justify-center'>
+		<section className='flex flex-col items-center gap-8 h-full justify-center'>
 			<h1 className='text-ink-dim text-5xl'>Dolar {dolarData.casa}</h1>
 			<div className='flex flex-col items-center gap-1'>
 				<h2 className='text-3xl text-accent'>

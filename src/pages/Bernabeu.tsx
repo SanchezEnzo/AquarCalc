@@ -18,9 +18,11 @@ export default function Armani() {
 		e.preventDefault()
 	}
 
-	const resultPrice = (Number(priceBase) * BERNABEU_DISCOUNT * dolarPrice).toLocaleString('es-AR', {
+	const resultPriceNumber = Number(priceBase) * BERNABEU_DISCOUNT * dolarPrice
+
+	const resultPriceFormatted = resultPriceNumber.toLocaleString('es-AR', {
 		minimumFractionDigits: 0,
-		maximumFractionDigits: 2
+		maximumFractionDigits: 2,
 	})
 
 	return (
@@ -36,7 +38,15 @@ export default function Armani() {
 					/>
 				</label>
 			</form>
-			<p className='text-ink text-3xl'>{resultPrice}</p>
+			<p
+				className={`text-ink text-3xl transition-opacity ${
+					resultPriceNumber === 0
+						? 'opacity-0 duration-0'
+						: 'opacity-100 duration-300'
+				}`}
+			>
+				$ {resultPriceFormatted}
+			</p>
 		</section>
 	)
 }
