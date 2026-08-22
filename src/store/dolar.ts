@@ -2,7 +2,6 @@ import { create } from 'zustand'
 import { getDolarData } from '../service/api'
 import { type Dolar } from '../types'
 import { persist } from 'zustand/middleware'
-import useDolar from '../hooks/useDolar'
 
 interface DolarInt {
 	dolarValue: Dolar
@@ -16,18 +15,23 @@ export const useDolarStore = create<DolarInt>()(
 			dolarValue: {} as Dolar,
 			isLoading: false,
 			updateDolarValue: async () => {
-				set({isLoading: true})
+				set({ isLoading: true })
 				try {
-					
 					const newDolar = await getDolarData()
 					set(() => ({ dolarValue: newDolar }))
 				} catch (error) {
-					throw new Error("Error al obtener datos del dólar")
+					throw new Error('Error al obtener datos del dólar')
 				} finally {
-					set({isLoading: false})
+					set({ isLoading: false })
 				}
 			},
 		}),
-		{ name: 'dolar-data' },
+		{
+			name: 'dolar-data',
+			onRehydrateStorage: () => state => {
+				// Se ejecuta cuando termina de leer localStorage
+				state?.updateDolarValue()
+			},
+		},
 	),
 )
